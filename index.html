@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasin Site</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #face {
+            position: absolute;
+            width: 192px;
+            height: 192px;
+            pointer-events: none;
+            transition: transform 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <img id="face" src="face-original.webp" alt="face">
+    <script>
+        // Map directions to image filenames
+        const directionMap = {
+            'up': 'face-up.webp',
+            'down': 'face-down.webp',
+            'left': 'face-left.webp',
+            'right': 'face-right.webp',
+            'left-up': 'face-left-up.webp',
+            'right-up': 'face-right-up.webp',
+            'left-down': 'face-left-down.webp',
+            'right-down': 'face-right-down.webp',
+            'original': 'face-original.webp'
+        };
+        function getDirection(dx, dy) {
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            if (angle >= -22.5 && angle < 22.5) return 'right';
+            if (angle >= 22.5 && angle < 67.5) return 'right-down';
+            if (angle >= 67.5 && angle < 112.5) return 'down';
+            if (angle >= 112.5 && angle < 157.5) return 'left-down';
+            if (angle >= 157.5 || angle < -157.5) return 'left';
+            if (angle >= -157.5 && angle < -112.5) return 'left-up';
+            if (angle >= -112.5 && angle < -67.5) return 'up';
+            if (angle >= -67.5 && angle < -22.5) return 'right-up';
+            return 'original';
+        }
+        function centerFace() {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            face.style.left = (cx - 96) + 'px';
+            face.style.top = (cy - 96) + 'px';
+        }
+        window.addEventListener('resize', centerFace);
+        centerFace();
+        document.addEventListener('mousemove', (e) => {
+            // Center of screen
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = e.clientX - cx;
+            const dy = e.clientY - cy;
+            const dir = getDirection(dx, dy);
+            face.src = directionMap[dir];
+        });
+    </script>
+</body>
+</html>
