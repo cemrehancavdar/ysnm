@@ -9,6 +9,7 @@
             margin: 0;
             height: 100vh;
             overflow: hidden;
+            cursor: none;
         }
         #face {
             position: absolute;
@@ -21,6 +22,7 @@
 </head>
 <body>
     <img id="face" src="face-original.webp" alt="face">
+    <img id="mouse-follower" src="cursor.png" style="position:absolute;left:0;top:0;width:48px;height:48px;pointer-events:none;z-index:1000;" alt="mouse follower">
     <script>
         // Map directions to image filenames
         const directionMap = {
@@ -54,6 +56,7 @@
         }
         window.addEventListener('resize', centerFace);
         centerFace();
+        const mouseFollower = document.getElementById('mouse-follower');
         document.addEventListener('mousemove', (e) => {
             // Center of screen
             const cx = window.innerWidth / 2;
@@ -62,6 +65,9 @@
             const dy = e.clientY - cy;
             const dir = getDirection(dx, dy);
             face.src = directionMap[dir];
+            // Move mouse follower
+            mouseFollower.style.left = (e.clientX - 24) + 'px';
+            mouseFollower.style.top = (e.clientY - 24) + 'px';
         });
     </script>
 </body>
